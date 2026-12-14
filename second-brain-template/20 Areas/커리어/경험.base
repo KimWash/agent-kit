@@ -1,0 +1,52 @@
+filters:
+  and:
+    - file.inFolder("20 Areas/커리어/경험")
+    - type == "경험"
+views:
+  - type: table
+    name: 전체
+    order:
+      - file.name
+      - resume
+      - period
+      - role
+      - skills
+      - result
+    sort:
+      - property: period
+        direction: DESC
+  - type: table
+    name: 이력서 포함
+    filters:
+      and:
+        - resume == "포함"
+    order:
+      - file.name
+      - period
+      - role
+      - skills
+      - result
+    sort:
+      - property: period
+        direction: DESC
+  - type: table
+    name: 이력서 제외·보류
+    filters:
+      and:
+        - resume != "포함"
+    order:
+      - file.name
+      - resume
+      - period
+      - role
+      - result
+    sort:
+      - property: resume
+        direction: ASC
+  - type: cards
+    name: 카드
+    order:
+      - file.name
+      - resume
+      - skills
+      - result

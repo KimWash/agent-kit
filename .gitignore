@@ -1,0 +1,11 @@
+.env
+*.db
+*.db.bak*
+*.log
+node_modules/
+__pycache__/
+.venv/
+seen.json
+last_*.txt
+.last_run
+work/

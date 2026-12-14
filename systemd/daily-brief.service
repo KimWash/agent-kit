@@ -1,0 +1,14 @@
+[Unit]
+Description=Daily brief scheduler (07:10 collect, 08:00 deliver)
+After=network-online.target
+[Service]
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/daily-brief
+Environment=HOME=/home/YOUR_USER PATH=/home/YOUR_USER/.npm-global/bin:/home/YOUR_USER/.local/bin:/usr/local/bin:/usr/bin:/bin PYTHONUNBUFFERED=1
+ExecStart=/home/YOUR_USER/bin/daily-brief-loop.sh
+StandardOutput=append:/home/YOUR_USER/daily-brief/brief.log
+StandardError=inherit
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+filters:
+  and:
+    - file.inFolder("00 Inbox")
+    - '!file.inFolder("00 Inbox/Daily")'
+    - file.name != "00 Inbox"
+    - file.ext == "md"
+views:
+  - type: table
+    name: 인박스
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

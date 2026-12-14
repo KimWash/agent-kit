@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.inFolder("20 Areas/돈관리/고정지출")
+views:
+  - type: table
+    name: 고정지출
+    order:
+      - file.name
+      - amount
+      - payday
+      - category
+      - method
+    sort:
+      - property: payday
+        direction: ASC
+    summaries:
+      amount: Sum
+    columnSize:
+      file.name: 157

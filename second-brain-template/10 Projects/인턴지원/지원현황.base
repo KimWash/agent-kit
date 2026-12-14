@@ -1,0 +1,39 @@
+filters:
+  and:
+    - file.inFolder("10 Projects/인턴지원/지원현황")
+    - type == "지원"
+views:
+  - type: table
+    name: 진행중
+    filters:
+      and:
+        - status != "탈락"
+        - status != "최종합격"
+    order:
+      - file.name
+      - company
+      - role
+      - status
+      - deadline
+      - link
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: 전체
+    order:
+      - file.name
+      - company
+      - role
+      - status
+      - deadline
+      - applied
+    sort:
+      - property: status
+        direction: ASC
+  - type: cards
+    name: 카드
+    order:
+      - company
+      - status
+      - deadline

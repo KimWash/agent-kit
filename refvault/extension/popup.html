@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Ref Vault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>🔐 Ref Vault</h1>
+    <button id="lockBtn" hidden>Lock</button>
+  </header>
+
+  <section id="setup" hidden>
+    <p>Create a master password. It encrypts the vault and can't be recovered.</p>
+    <input type="password" id="newPw" placeholder="Master password (8+ chars)" autocomplete="new-password">
+    <input type="password" id="newPw2" placeholder="Confirm" autocomplete="new-password">
+    <button id="createBtn" class="primary">Create vault</button>
+  </section>
+
+  <section id="unlock" hidden>
+    <input type="password" id="pw" placeholder="Master password" autocomplete="current-password">
+    <button id="unlockBtn" class="primary">Unlock</button>
+  </section>
+
+  <section id="main" hidden>
+    <div class="toolbar">
+      <button id="addBtn" class="primary">+ New entry</button>
+      <button id="copyAllBtn">Copy ref list</button>
+    </div>
+
+    <form id="editor" hidden>
+      <h2 id="editorTitle">New entry</h2>
+      <label>Reference name
+        <input id="eName" required placeholder="github" pattern="[a-z0-9_\-]{1,64}">
+      </label>
+      <label>Allowed origins (one per line)
+        <textarea id="eOrigins" rows="2" placeholder="https://github.com&#10;https://*.example.com"></textarea>
+      </label>
+      <div class="fields-head"><span>Field</span><span>Value</span><span title="Secret: only fills password inputs">🔒</span><span title="Secret may fill any input type">Any</span><span></span></div>
+      <div id="eFields"></div>
+      <button type="button" id="addFieldBtn" class="small">+ Field</button>
+      <div class="row">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="cancelBtn">Cancel</button>
+      </div>
+    </form>
+
+    <div id="entries"></div>
+
+    <details id="logBox">
+      <summary>Recent fill attempts</summary>
+      <ol id="log"></ol>
+      <button id="clearLogBtn" class="small">Clear</button>
+    </details>
+
+    <label class="setting">Auto-lock after
+      <input type="number" id="autoLock" min="1" max="1440"> min of inactivity
+    </label>
+  </section>
+
+  <p id="msg" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "refvault",
+  "version": "1.0.0",
+  "description": "Headless credential vault: fill browser fields by reference ({{vault:entry.field}}) without exposing values to the caller.",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": { "refvault": "bin/refvault.mjs" },
+  "dependencies": { "puppeteer-core": "23.11.1" }
+}

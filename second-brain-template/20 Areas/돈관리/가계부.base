@@ -1,0 +1,15 @@
+filters:
+  and:
+    - file.inFolder("20 Areas/돈관리/가계부/자동집계")
+views:
+  - type: table
+    name: 월별
+    order:
+      - month
+      - income
+      - spent
+      - saved
+      - review
+    sort:
+      - property: month
+        direction: DESC
